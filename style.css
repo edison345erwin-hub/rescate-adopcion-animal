@@ -1,0 +1,839 @@
+/* ==========================================================================
+   UI KIT – Sistema de Control de Rescate y Adopción Animal
+   Unidad 3: Estilo de un documento web y diseño adaptable
+   Autor: Edison Erwin Salazar Ajila
+   CSS3 puro (sin frameworks)
+   --------------------------------------------------------------------------
+   Índice
+   1. Design tokens (variables en :root)
+   2. Reset y base (box-sizing, tipografía)
+   3. Utilidades de layout (contenedor, grid, secciones)
+   4. Componente: Botones
+   5. Componente: Formularios
+   6. Componente: Tarjetas (Cards)
+   7. Componente: Alertas / Badges
+   8. Encabezado, navegación y pie de página de la demo
+   9. Diseño adaptable (media queries)
+   10. Accesibilidad (movimiento reducido)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   Toda la línea gráfica se controla desde aquí: cambiar un valor actualiza
+   todos los componentes que lo usan.
+   ========================================================================== */
+:root {
+    /* --- Paleta corporativa --- */
+    --color-primario:        #1f7a6d;  /* verde azulado: confianza, cuidado */
+    --color-primario-oscuro: #155a50;
+    --color-primario-claro:  #e3f2ef;
+
+    --color-secundario:        #e07a2e; /* naranja cálido: calidez, adopción */
+    --color-secundario-oscuro: #b85f1c;
+    --color-secundario-claro:  #fcefe4;
+
+    --color-exito:        #2e7d32;
+    --color-exito-claro:  #e6f4e7;
+
+    --color-error:        #c62828;
+    --color-error-oscuro: #9b1c1c;
+    --color-error-claro:  #fdecea;
+
+    --color-advertencia:        #b26a00; /* oscurecido para contraste AA sobre fondo claro */
+    --color-advertencia-claro:  #fff4e0;
+
+    --color-info:        #1565c0;
+    --color-info-claro:  #e6f0fb;
+
+    /* --- Neutros --- */
+    --color-texto:        #1f2933;
+    --color-texto-suave:  #52606d;
+    --color-borde:        #cbd2d9;
+    --color-fondo:        #f5f7fa;
+    --color-superficie:   #ffffff;
+    --color-blanco:       #ffffff;
+
+    /* --- Tipografía --- */
+    --fuente-base:   "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --fuente-titulo: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --fuente-mono:   Consolas, "Courier New", monospace;
+
+    --texto-xs:   0.75rem;   /* 12px */
+    --texto-sm:   0.875rem;  /* 14px */
+    --texto-base: 1rem;      /* 16px */
+    --texto-lg:   1.25rem;   /* 20px */
+    --texto-xl:   1.75rem;   /* 28px */
+    --texto-xxl:  2.25rem;   /* 36px */
+
+    --peso-normal: 400;
+    --peso-medio:  600;
+    --peso-fuerte: 700;
+    --interlineado: 1.6;
+
+    /* --- Espaciado (escala de 4px) --- */
+    --espacio-1: 0.25rem;
+    --espacio-2: 0.5rem;
+    --espacio-3: 0.75rem;
+    --espacio-4: 1rem;
+    --espacio-5: 1.5rem;
+    --espacio-6: 2rem;
+    --espacio-7: 3rem;
+
+    /* --- Bordes, sombras y transiciones --- */
+    --radio-sm:    4px;
+    --radio-md:    8px;
+    --radio-lg:    14px;
+    --radio-pill:  999px;
+
+    --sombra-sm: 0 1px 3px rgba(31, 41, 51, 0.12);
+    --sombra-md: 0 4px 12px rgba(31, 41, 51, 0.12);
+    --sombra-lg: 0 10px 24px rgba(31, 41, 51, 0.16);
+
+    --anillo-foco: 0 0 0 3px rgba(31, 122, 109, 0.35);
+    --transicion:  all 0.2s ease-in-out;
+
+    --ancho-max: 1140px;
+}
+
+
+/* ==========================================================================
+   2. RESET Y BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;   /* el padding y el borde se incluyen en el ancho */
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 100%;           /* respeta el tamaño de fuente del usuario */
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-base);
+    font-size: var(--texto-base);
+    line-height: var(--interlineado);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente-titulo);
+    line-height: 1.25;
+    color: var(--color-texto);
+}
+
+h1 { font-size: var(--texto-xxl); }
+h2 { font-size: var(--texto-xl);  margin-bottom: var(--espacio-4); }
+h3 { font-size: var(--texto-lg);  margin-bottom: var(--espacio-2); }
+
+p + p { margin-top: var(--espacio-3); }
+
+a {
+    color: var(--color-primario);
+}
+
+a:hover {
+    color: var(--color-primario-oscuro);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+code {
+    font-family: var(--fuente-mono);
+    font-size: var(--texto-sm);
+    background-color: var(--color-primario-claro);
+    padding: 0.1em 0.4em;
+    border-radius: var(--radio-sm);
+}
+
+/* Foco visible y consistente para todo elemento enfocable con teclado */
+:focus-visible {
+    outline: 3px solid var(--color-secundario);
+    outline-offset: 2px;
+}
+
+/* Enlace para saltar al contenido (accesibilidad con teclado) */
+.saltar-contenido {
+    position: absolute;
+    left: var(--espacio-4);
+    top: -100px;
+    background: var(--color-texto);
+    color: var(--color-blanco);
+    padding: var(--espacio-2) var(--espacio-4);
+    border-radius: var(--radio-sm);
+    z-index: 100;
+}
+
+.saltar-contenido:focus {
+    top: var(--espacio-4);
+    color: var(--color-blanco);
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ==========================================================================
+   3. UTILIDADES DE LAYOUT
+   ========================================================================== */
+.contenedor {
+    width: 100%;
+    max-width: var(--ancho-max);
+    margin-inline: auto;
+    padding-inline: var(--espacio-4);
+}
+
+.seccion {
+    padding-block: var(--espacio-6);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.seccion:last-of-type {
+    border-bottom: none;
+}
+
+.seccion__descripcion {
+    color: var(--color-texto-suave);
+    margin-bottom: var(--espacio-5);
+    max-width: 70ch;
+}
+
+.subtitulo-demo {
+    font-size: var(--texto-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-texto-suave);
+    margin: var(--espacio-5) 0 var(--espacio-3);
+}
+
+/* Grid adaptable: las columnas se ajustan solas al ancho disponible */
+.grid {
+    display: grid;
+    gap: var(--espacio-5);
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+/* Fila flexible para agrupar botones o badges */
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-3);
+}
+
+/* Bloque de código de ejemplo en la guía */
+.ejemplo-codigo {
+    margin-top: var(--espacio-4);
+    background-color: var(--color-texto);
+    color: #e4e7eb;
+    padding: var(--espacio-4);
+    border-radius: var(--radio-md);
+    overflow-x: auto;
+    font-family: var(--fuente-mono);
+    font-size: var(--texto-sm);
+    line-height: 1.5;
+}
+
+.ejemplo-codigo code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+}
+
+
+/* ==========================================================================
+   4. COMPONENTE: BOTONES
+   Uso: <button class="btn btn--primario">Texto</button>
+   La clase base .btn define la caja; los modificadores solo cambian colores.
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-2);
+    min-height: 44px;                       /* área táctil mínima recomendada */
+    padding: var(--espacio-2) var(--espacio-5);
+    font-family: inherit;
+    font-size: var(--texto-base);
+    font-weight: var(--peso-medio);
+    line-height: 1.2;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: var(--radio-md);
+    cursor: pointer;
+    transition: var(--transicion);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-md);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.btn:focus {
+    outline: none;
+    box-shadow: var(--anillo-foco);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--color-secundario);
+    outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* --- Variantes --- */
+.btn--primario {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+.btn--primario:hover:not(:disabled) {
+    background-color: var(--color-primario-oscuro);
+    color: var(--color-blanco);
+}
+
+.btn--secundario {
+    background-color: var(--color-superficie);
+    color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+
+.btn--secundario:hover:not(:disabled) {
+    background-color: var(--color-primario-claro);
+    color: var(--color-primario-oscuro);
+}
+
+.btn--peligro {
+    background-color: var(--color-error);
+    color: var(--color-blanco);
+}
+
+.btn--peligro:hover:not(:disabled) {
+    background-color: var(--color-error-oscuro);
+    color: var(--color-blanco);
+}
+
+.btn--peligro:focus {
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.35);
+}
+
+/* --- Tamaños y ancho --- */
+.btn--sm {
+    min-height: 36px;
+    padding: var(--espacio-1) var(--espacio-3);
+    font-size: var(--texto-sm);
+}
+
+.btn--bloque {
+    width: 100%;
+}
+
+
+/* ==========================================================================
+   5. COMPONENTE: FORMULARIOS
+   Uso:
+   <div class="campo">
+     <label class="campo__etiqueta" for="id">Etiqueta</label>
+     <input class="campo__control" id="id" type="text">
+     <small class="campo__ayuda">Texto de ayuda</small>
+   </div>
+   ========================================================================== */
+.formulario {
+    display: grid;
+    gap: var(--espacio-4);
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.formulario__acciones {
+    grid-column: 1 / -1;          /* ocupa todo el ancho del grid */
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3);
+    justify-content: flex-end;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-1);
+}
+
+.campo--completo {
+    grid-column: 1 / -1;
+}
+
+.campo__etiqueta {
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-medio);
+    color: var(--color-texto);
+}
+
+/* Asterisco automático en campos obligatorios */
+.campo__etiqueta--requerido::after {
+    content: " *";
+    color: var(--color-error);
+}
+
+.campo__control {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--espacio-2) var(--espacio-3);
+    font-family: inherit;
+    font-size: var(--texto-base);
+    color: var(--color-texto);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    transition: var(--transicion);
+}
+
+.campo__control::placeholder {
+    color: #8a96a3;
+}
+
+.campo__control:hover {
+    border-color: var(--color-texto-suave);
+}
+
+/* Efecto visual al recibir el foco */
+.campo__control:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: var(--anillo-foco);
+    background-color: #fcfffe;
+}
+
+/* Resalta la etiqueta del campo que tiene el foco (selector :focus-within) */
+.campo:focus-within .campo__etiqueta {
+    color: var(--color-primario);
+}
+
+/* Validación nativa: solo se marca después de que el usuario escribe */
+input.campo__control:not(:placeholder-shown):invalid,
+textarea.campo__control:not(:placeholder-shown):invalid {
+    border-color: var(--color-error);
+    background-color: var(--color-error-claro);
+}
+
+input.campo__control:not(:placeholder-shown):valid,
+textarea.campo__control:not(:placeholder-shown):valid,
+select.campo__control:valid {
+    border-color: var(--color-exito);
+}
+
+.campo__control:disabled {
+    background-color: #eef1f4;
+    color: var(--color-texto-suave);
+    cursor: not-allowed;
+}
+
+textarea.campo__control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Select con flecha personalizada (SVG en línea, sin imágenes externas) */
+select.campo__control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: var(--espacio-7);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2352606d' d='M1.4 0 6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--espacio-3) center;
+    cursor: pointer;
+}
+
+.campo__ayuda {
+    font-size: var(--texto-xs);
+    color: var(--color-texto-suave);
+}
+
+/* Grupo de opciones (radio) para el nivel de urgencia */
+.grupo-opciones {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    padding: var(--espacio-3) var(--espacio-4);
+}
+
+.grupo-opciones legend {
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-medio);
+    padding-inline: var(--espacio-1);
+}
+
+.opcion {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    margin-right: var(--espacio-4);
+    cursor: pointer;
+}
+
+.opcion input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primario);
+    cursor: pointer;
+}
+
+
+/* ==========================================================================
+   6. COMPONENTE: TARJETAS (CARDS)
+   Uso: <article class="card"> ... </article>
+   ========================================================================== */
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-superficie);
+    border: 1px solid #e4e7eb;
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-sm);
+    overflow: hidden;                 /* recorta la imagen a las esquinas redondeadas */
+    transition: var(--transicion);
+}
+
+.card:hover,
+.card:focus-within {
+    box-shadow: var(--sombra-lg);
+    transform: translateY(-3px);
+}
+
+/* Cabecera ilustrativa con color por especie */
+.card__media {
+    display: grid;
+    place-items: center;
+    height: 140px;
+    font-size: 3.5rem;
+    background-color: var(--color-primario-claro);
+}
+
+.card__media--gato   { background-color: var(--color-secundario-claro); }
+.card__media--fauna  { background-color: var(--color-exito-claro); }
+
+.card__cuerpo {
+    flex: 1;                          /* empuja el pie de la tarjeta hacia abajo */
+    padding: var(--espacio-4) var(--espacio-5);
+}
+
+.card__encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--espacio-2);
+    margin-bottom: var(--espacio-2);
+}
+
+.card__titulo {
+    font-size: var(--texto-lg);
+    margin: 0;
+}
+
+.card__codigo {
+    font-family: var(--fuente-mono);
+    font-size: var(--texto-xs);
+    color: var(--color-texto-suave);
+}
+
+.card__datos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--espacio-1) var(--espacio-3);
+    margin-top: var(--espacio-3);
+    font-size: var(--texto-sm);
+}
+
+.card__datos dt {
+    font-weight: var(--peso-medio);
+    color: var(--color-texto-suave);
+}
+
+.card__pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+    padding: var(--espacio-3) var(--espacio-5);
+    border-top: 1px solid #e4e7eb;
+    background-color: #fafbfc;
+}
+
+/* Variante: tarjeta de indicador (números del resumen) */
+.card--indicador .card__cuerpo {
+    border-left: 5px solid var(--color-primario);
+}
+
+.card--indicador .indicador__valor {
+    font-size: var(--texto-xxl);
+    font-weight: var(--peso-fuerte);
+    color: var(--color-primario);
+    line-height: 1;
+}
+
+
+/* ==========================================================================
+   7. COMPONENTE: ALERTAS / BADGES
+   Uso: <span class="badge badge--alta">Alta</span>
+   Las variantes reutilizan la misma caja base .badge.
+   ========================================================================== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-1);
+    padding: 0.2em 0.75em;
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-fuerte);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-radius: var(--radio-pill);
+}
+
+/* Punto indicador antes del texto (pseudo-elemento) */
+.badge::before {
+    content: "";
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* --- Urgencia del caso --- */
+.badge--alta {
+    color: var(--color-error);
+    background-color: var(--color-error-claro);
+    border-color: var(--color-error);
+}
+
+.badge--media {
+    color: var(--color-advertencia);
+    background-color: var(--color-advertencia-claro);
+    border-color: var(--color-advertencia);
+}
+
+.badge--baja {
+    color: var(--color-exito);
+    background-color: var(--color-exito-claro);
+    border-color: var(--color-exito);
+}
+
+/* Animación de pulso solo para urgencia alta */
+.badge--alta::before {
+    animation: pulso 1.4s ease-in-out infinite;
+}
+
+@keyframes pulso {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+}
+
+/* --- Estado del caso (ciclo de vida) --- */
+.badge--reportado     { color: var(--color-info);          background-color: var(--color-info-claro); }
+.badge--rescatado     { color: var(--color-primario);      background-color: var(--color-primario-claro); }
+.badge--tratamiento   { color: var(--color-advertencia);   background-color: var(--color-advertencia-claro); }
+.badge--en-adopcion   { color: var(--color-secundario-oscuro); background-color: var(--color-secundario-claro); }
+.badge--adoptado      { color: var(--color-exito);         background-color: var(--color-exito-claro); }
+.badge--liberado      { color: #5b3f8c;                    background-color: #efe9f8; }
+
+/* Badges de estado sin punto animado: se distingue de la urgencia */
+.badge--reportado::before,
+.badge--rescatado::before,
+.badge--tratamiento::before,
+.badge--en-adopcion::before,
+.badge--adoptado::before,
+.badge--liberado::before {
+    border-radius: 2px;
+}
+
+/* --- Alerta en bloque (mensajes del sistema) --- */
+.alerta {
+    display: flex;
+    gap: var(--espacio-3);
+    padding: var(--espacio-3) var(--espacio-4);
+    border-left: 5px solid;
+    border-radius: var(--radio-md);
+    font-size: var(--texto-sm);
+}
+
+.alerta + .alerta {
+    margin-top: var(--espacio-3);
+}
+
+.alerta strong {
+    display: block;
+}
+
+.alerta--exito       { color: #1b5e20; background-color: var(--color-exito-claro);       border-color: var(--color-exito); }
+.alerta--error       { color: #8e1b1b; background-color: var(--color-error-claro);       border-color: var(--color-error); }
+.alerta--advertencia { color: #7a4900; background-color: var(--color-advertencia-claro); border-color: var(--color-advertencia); }
+.alerta--info        { color: #0d47a1; background-color: var(--color-info-claro);        border-color: var(--color-info); }
+
+
+/* ==========================================================================
+   8. ENCABEZADO, NAVEGACIÓN Y PIE DE LA DEMO
+   ========================================================================== */
+.cabecera {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-oscuro) 100%);
+    color: var(--color-blanco);
+    padding-block: var(--espacio-6);
+}
+
+.cabecera h1 {
+    color: var(--color-blanco);
+    font-size: var(--texto-xl);
+}
+
+.cabecera p {
+    opacity: 0.9;
+    margin-top: var(--espacio-2);
+}
+
+.navegacion {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-sm);
+}
+
+.navegacion ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1);
+    list-style: none;
+    padding-block: var(--espacio-2);
+}
+
+.navegacion a {
+    display: block;
+    padding: var(--espacio-2) var(--espacio-3);
+    border-radius: var(--radio-sm);
+    color: var(--color-texto);
+    text-decoration: none;
+    font-weight: var(--peso-medio);
+    font-size: var(--texto-sm);
+    transition: var(--transicion);
+}
+
+.navegacion a:hover,
+.navegacion a:focus-visible {
+    background-color: var(--color-primario-claro);
+    color: var(--color-primario-oscuro);
+}
+
+/* Muestras de color de la paleta */
+.muestra {
+    border-radius: var(--radio-md);
+    overflow: hidden;
+    box-shadow: var(--sombra-sm);
+    background-color: var(--color-superficie);
+}
+
+.muestra__color {
+    height: 72px;
+}
+
+.muestra__info {
+    padding: var(--espacio-2) var(--espacio-3);
+    font-size: var(--texto-sm);
+}
+
+.muestra__info code {
+    display: block;
+    margin-top: var(--espacio-1);
+    background: none;
+    padding: 0;
+    color: var(--color-texto-suave);
+}
+
+.pie {
+    background-color: var(--color-texto);
+    color: #cbd2d9;
+    padding-block: var(--espacio-5);
+    font-size: var(--texto-sm);
+    text-align: center;
+}
+
+
+/* ==========================================================================
+   9. DISEÑO ADAPTABLE
+   Enfoque mobile-first: los estilos base sirven para móvil y se amplían
+   en pantallas más grandes.
+   ========================================================================== */
+
+/* Tablet (≥ 768px) */
+@media (min-width: 768px) {
+    .cabecera h1 { font-size: var(--texto-xxl); }
+    .seccion     { padding-block: var(--espacio-7); }
+}
+
+/* Móvil (< 576px): botones y acciones de formulario a ancho completo */
+@media (max-width: 575.98px) {
+    h2 { font-size: var(--texto-lg); }
+
+    .formulario__acciones {
+        flex-direction: column-reverse;
+    }
+
+    .formulario__acciones .btn,
+    .fila--apilable .btn {
+        width: 100%;
+    }
+
+    .navegacion ul {
+        justify-content: center;
+    }
+
+    .card__datos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   10. ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+   Respeta la preferencia del sistema operativo del usuario.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .btn:hover,
+    .card:hover,
+    .card:focus-within {
+        transform: none;
+    }
+}
