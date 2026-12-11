@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UI Kit (Design System) del Sistema de Control de Rescate y Adopción Animal desarrollado con CSS3 puro.">
+    <meta name="author" content="Edison Erwin Salazar Ajila">
+    <title>UI Kit | Sistema de Control de Rescate y Adopción Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+    <!-- ===================== ENCABEZADO ===================== -->
+    <header class="cabecera">
+        <div class="contenedor">
+            <h1>UI Kit · Rescate y Adopción Animal</h1>
+            <p>Biblioteca de componentes visuales reutilizables desarrollada con CSS3 puro.</p>
+        </div>
+    </header>
+
+    <!-- ===================== NAVEGACIÓN ===================== -->
+    <nav class="navegacion" aria-label="Secciones del UI Kit">
+        <div class="contenedor">
+            <ul>
+                <li><a href="#paleta">Paleta</a></li>
+                <li><a href="#tipografia">Tipografía</a></li>
+                <li><a href="#botones">Botones</a></li>
+                <li><a href="#formularios">Formularios</a></li>
+                <li><a href="#tarjetas">Tarjetas</a></li>
+                <li><a href="#badges">Alertas y badges</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="contenido" class="contenedor">
+
+        <!-- ===================== 1. PALETA ===================== -->
+        <section id="paleta" class="seccion" aria-labelledby="titulo-paleta">
+            <h2 id="titulo-paleta">1. Paleta de colores</h2>
+            <p class="seccion__descripcion">
+                Los colores se definen como variables en <code>:root</code> dentro de <code>style.css</code>.
+                Todos los componentes los consumen con <code>var()</code>, por lo que basta con modificar una
+                variable para actualizar toda la interfaz.
+            </p>
+
+            <div class="grid">
+                <div class="muestra">
+                    <div class="muestra__color" style="background-color: var(--color-primario);"></div>
+                    <div class="muestra__info"><strong>Primario</strong><code>--color-primario · #1f7a6d</code></div>
+                </div>
+                <div class="muestra">
+                    <div class="muestra__color" style="background-color: var(--color-secundario);"></div>
+                    <div class="muestra__info"><strong>Secundario</strong><code>--color-secundario · #e07a2e</code></div>
+                </div>
+                <div class="muestra">
+                    <div class="muestra__color" style="background-color: var(--color-exito);"></div>
+                    <div class="muestra__info"><strong>Éxito</strong><code>--color-exito · #2e7d32</code></div>
+                </div>
+                <div class="muestra">
+                    <div class="muestra__color" style="background-color: var(--color-error);"></div>
+                    <div class="muestra__info"><strong>Error</strong><code>--color-error · #c62828</code></div>
+                </div>
+                <div class="muestra">
+                    <div class="muestra__color" style="background-color: var(--color-advertencia);"></div>
+                    <div class="muestra__info"><strong>Advertencia</strong><code>--color-advertencia · #b26a00</code></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. TIPOGRAFÍA ===================== -->
+        <section id="tipografia" class="seccion" aria-labelledby="titulo-tipografia">
+            <h2 id="titulo-tipografia">2. Tipografía base</h2>
+            <p class="seccion__descripcion">
+                Fuentes del sistema (sin descargas externas), tamaño base de 16 px en unidades <code>rem</code>
+                e interlineado de 1.6 para facilitar la lectura. Todo el documento usa
+                <code>box-sizing: border-box</code>.
+            </p>
+            <h1>Título H1 · Refugio Animal</h1>
+            <h2>Título H2 · Casos activos</h2>
+            <h3>Título H3 · Perro mestizo en la vía a Crucita</h3>
+            <p>Párrafo de ejemplo: el animal fue encontrado con una herida leve en la pata trasera y quedó bajo observación veterinaria.</p>
+        </section>
+
+        <!-- ===================== 3. BOTONES ===================== -->
+        <section id="botones" class="seccion" aria-labelledby="titulo-botones">
+            <h2 id="titulo-botones">3. Botones</h2>
+            <p class="seccion__descripcion">
+                Clase base <code>.btn</code> más un modificador de color. Pase el cursor o navegue con la tecla
+                <kbd>Tab</kbd> para ver los estados <code>:hover</code> y <code>:focus</code>.
+            </p>
+
+            <h3 class="subtitulo-demo">Variantes</h3>
+            <div class="fila fila--apilable">
+                <button type="button" class="btn btn--primario">Registrar rescate</button>
+                <button type="button" class="btn btn--secundario">Ver expediente</button>
+                <button type="button" class="btn btn--peligro">Eliminar caso</button>
+            </div>
+
+            <h3 class="subtitulo-demo">Tamaño pequeño y deshabilitado</h3>
+            <div class="fila">
+                <button type="button" class="btn btn--primario btn--sm">Asignar</button>
+                <button type="button" class="btn btn--secundario btn--sm">Editar</button>
+                <button type="button" class="btn btn--primario" disabled>No disponible</button>
+            </div>
+
+            <pre class="ejemplo-codigo"><code>&lt;button class="btn btn--primario"&gt;Registrar rescate&lt;/button&gt;
+&lt;button class="btn btn--secundario"&gt;Ver expediente&lt;/button&gt;
+&lt;button class="btn btn--peligro"&gt;Eliminar caso&lt;/button&gt;</code></pre>
+        </section>
+
+        <!-- ===================== 4. FORMULARIOS ===================== -->
+        <section id="formularios" class="seccion" aria-labelledby="titulo-formularios">
+            <h2 id="titulo-formularios">4. Formularios</h2>
+            <p class="seccion__descripcion">
+                Campos <code>input</code> y <code>select</code> con borde, padding y anillo de color al recibir el
+                foco. La etiqueta del campo activo cambia de color gracias a <code>:focus-within</code>, y los
+                campos se marcan como válidos o inválidos con <code>:valid</code> / <code>:invalid</code>.
+            </p>
+
+            <form class="formulario" action="#" method="post" aria-label="Ejemplo de reporte de rescate">
+                <div class="campo">
+                    <label class="campo__etiqueta campo__etiqueta--requerido" for="titulo">Título del caso</label>
+                    <input class="campo__control" type="text" id="titulo" name="titulo"
+                           placeholder="Ej.: Gata con crías en el mercado" required minlength="5" maxlength="80"
+                           aria-describedby="ayuda-titulo">
+                    <small class="campo__ayuda" id="ayuda-titulo">Entre 5 y 80 caracteres.</small>
+                </div>
+
+                <div class="campo">
+                    <label class="campo__etiqueta campo__etiqueta--requerido" for="especie">Categoría</label>
+                    <select class="campo__control" id="especie" name="especie" required>
+                        <option value="">Seleccione una especie</option>
+                        <option value="perro">Perros</option>
+                        <option value="gato">Gatos</option>
+                        <option value="fauna">Fauna silvestre</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label class="campo__etiqueta" for="ubicacion">Ubicación del hallazgo</label>
+                    <input class="campo__control" type="text" id="ubicacion" name="ubicacion"
+                           placeholder="Ej.: Portoviejo, parque central">
+                </div>
+
+                <div class="campo">
+                    <label class="campo__etiqueta" for="correo">Correo del reportante</label>
+                    <input class="campo__control" type="email" id="correo" name="correo"
+                           placeholder="nombre@correo.com">
+                </div>
+
+                <fieldset class="grupo-opciones campo--completo">
+                    <legend>Nivel de urgencia médica</legend>
+                    <label class="opcion"><input type="radio" name="urgencia" value="alta"> Alta</label>
+                    <label class="opcion"><input type="radio" name="urgencia" value="media" checked> Media</label>
+                    <label class="opcion"><input type="radio" name="urgencia" value="baja"> Baja</label>
+                </fieldset>
+
+                <div class="campo campo--completo">
+                    <label class="campo__etiqueta" for="descripcion">Descripción</label>
+                    <textarea class="campo__control" id="descripcion" name="descripcion" rows="4"
+                              placeholder="Describa el estado en que se encontró al animal"></textarea>
+                </div>
+
+                <div class="campo">
+                    <label class="campo__etiqueta" for="codigo">Código asignado</label>
+                    <input class="campo__control" type="text" id="codigo" name="codigo" value="RC-0019" disabled>
+                </div>
+
+                <div class="formulario__acciones">
+                    <button type="reset" class="btn btn--secundario">Limpiar</button>
+                    <button type="submit" class="btn btn--primario">Registrar rescate</button>
+                </div>
+            </form>
+
+            <pre class="ejemplo-codigo"><code>&lt;div class="campo"&gt;
+  &lt;label class="campo__etiqueta" for="especie"&gt;Categoría&lt;/label&gt;
+  &lt;select class="campo__control" id="especie"&gt;...&lt;/select&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <!-- ===================== 5. TARJETAS ===================== -->
+        <section id="tarjetas" class="seccion" aria-labelledby="titulo-tarjetas">
+            <h2 id="titulo-tarjetas">5. Tarjetas (Cards)</h2>
+            <p class="seccion__descripcion">
+                Contenedores con <code>box-shadow</code> y <code>border-radius</code> para mostrar la información
+                de cada animal. Se elevan al pasar el cursor y se reacomodan solos con CSS Grid según el ancho de
+                la pantalla.
+            </p>
+
+            <h3 class="subtitulo-demo">Indicadores del refugio</h3>
+            <div class="grid">
+                <article class="card card--indicador">
+                    <div class="card__cuerpo">
+                        <h3>Casos activos</h3>
+                        <p class="indicador__valor">18</p>
+                    </div>
+                </article>
+                <article class="card card--indicador">
+                    <div class="card__cuerpo">
+                        <h3>Adopciones del mes</h3>
+                        <p class="indicador__valor">7</p>
+                    </div>
+                </article>
+                <article class="card card--indicador">
+                    <div class="card__cuerpo">
+                        <h3>Liberaciones</h3>
+                        <p class="indicador__valor">2</p>
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="subtitulo-demo">Fichas de animales</h3>
+            <div class="grid">
+                <article class="card" aria-labelledby="animal-1">
+                    <div class="card__media" aria-hidden="true">🐕</div>
+                    <div class="card__cuerpo">
+                        <div class="card__encabezado">
+                            <h3 class="card__titulo" id="animal-1">Canelo</h3>
+                            <span class="badge badge--alta">Alta</span>
+                        </div>
+                        <span class="card__codigo">RC-0018 · Perro</span>
+                        <dl class="card__datos">
+                            <dt>Estado</dt>   <dd><span class="badge badge--reportado">Reportado</span></dd>
+                            <dt>Ubicación</dt><dd>Vía a Crucita</dd>
+                            <dt>Responsable</dt><dd>Sin asignar</dd>
+                        </dl>
+                    </div>
+                    <div class="card__pie">
+                        <button type="button" class="btn btn--primario btn--sm">Asignar</button>
+                        <button type="button" class="btn btn--secundario btn--sm">Ver detalle</button>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="animal-2">
+                    <div class="card__media card__media--gato" aria-hidden="true">🐈</div>
+                    <div class="card__cuerpo">
+                        <div class="card__encabezado">
+                            <h3 class="card__titulo" id="animal-2">Mishi</h3>
+                            <span class="badge badge--media">Media</span>
+                        </div>
+                        <span class="card__codigo">RC-0017 · Gato</span>
+                        <dl class="card__datos">
+                            <dt>Estado</dt>   <dd><span class="badge badge--tratamiento">En tratamiento</span></dd>
+                            <dt>Ubicación</dt><dd>Portoviejo centro</dd>
+                            <dt>Responsable</dt><dd>Veterinaria de turno</dd>
+                        </dl>
+                    </div>
+                    <div class="card__pie">
+                        <button type="button" class="btn btn--secundario btn--sm">Ver detalle</button>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="animal-3">
+                    <div class="card__media card__media--fauna" aria-hidden="true">🦉</div>
+                    <div class="card__cuerpo">
+                        <div class="card__encabezado">
+                            <h3 class="card__titulo" id="animal-3">Lechuza sin nombre</h3>
+                            <span class="badge badge--baja">Baja</span>
+                        </div>
+                        <span class="card__codigo">RC-0015 · Fauna silvestre</span>
+                        <dl class="card__datos">
+                            <dt>Estado</dt>   <dd><span class="badge badge--liberado">Liberado</span></dd>
+                            <dt>Ubicación</dt><dd>Lodana</dd>
+                            <dt>Responsable</dt><dd>Voluntario asignado</dd>
+                        </dl>
+                    </div>
+                    <div class="card__pie">
+                        <button type="button" class="btn btn--secundario btn--sm">Ver detalle</button>
+                    </div>
+                </article>
+            </div>
+
+            <pre class="ejemplo-codigo"><code>&lt;article class="card"&gt;
+  &lt;div class="card__media"&gt;🐕&lt;/div&gt;
+  &lt;div class="card__cuerpo"&gt;...&lt;/div&gt;
+  &lt;div class="card__pie"&gt;...&lt;/div&gt;
+&lt;/article&gt;</code></pre>
+        </section>
+
+        <!-- ===================== 6. BADGES Y ALERTAS ===================== -->
+        <section id="badges" class="seccion" aria-labelledby="titulo-badges">
+            <h2 id="titulo-badges">6. Alertas y badges</h2>
+            <p class="seccion__descripcion">
+                Etiquetas de color para identificar la urgencia del caso y su estado en el ciclo de vida. Además
+                del color, cada badge incluye texto, para que la información no dependa solo del color.
+            </p>
+
+            <h3 class="subtitulo-demo">Urgencia del caso</h3>
+            <div class="fila">
+                <span class="badge badge--alta">Alta</span>
+                <span class="badge badge--media">Media</span>
+                <span class="badge badge--baja">Baja</span>
+            </div>
+
+            <h3 class="subtitulo-demo">Estado del caso</h3>
+            <div class="fila">
+                <span class="badge badge--reportado">Reportado</span>
+                <span class="badge badge--rescatado">Rescatado</span>
+                <span class="badge badge--tratamiento">En tratamiento</span>
+                <span class="badge badge--en-adopcion">En adopción</span>
+                <span class="badge badge--adoptado">Adoptado</span>
+                <span class="badge badge--liberado">Liberado</span>
+            </div>
+
+            <h3 class="subtitulo-demo">Alertas del sistema</h3>
+            <div role="status" class="alerta alerta--exito">
+                <div><strong>Rescate registrado</strong>El caso RC-0019 se guardó correctamente.</div>
+            </div>
+            <div role="alert" class="alerta alerta--error">
+                <div><strong>Error al guardar</strong>Complete los campos obligatorios marcados con *.</div>
+            </div>
+            <div class="alerta alerta--advertencia">
+                <div><strong>Caso sin responsable</strong>RC-0018 lleva 24 horas sin voluntario asignado.</div>
+            </div>
+            <div class="alerta alerta--info">
+                <div><strong>Jornada de adopción</strong>Sábado de 09:00 a 13:00 en el refugio.</div>
+            </div>
+
+            <pre class="ejemplo-codigo"><code>&lt;span class="badge badge--alta"&gt;Alta&lt;/span&gt;
+&lt;span class="badge badge--adoptado"&gt;Adoptado&lt;/span&gt;
+&lt;div class="alerta alerta--exito"&gt;...&lt;/div&gt;</code></pre>
+        </section>
+
+    </main>
+
+    <!-- ===================== PIE DE PÁGINA ===================== -->
+    <footer class="pie">
+        <div class="contenedor">
+            <p>&copy; 2026 Edison Erwin Salazar Ajila · Sistema de Control de Rescate y Adopción Animal · UI Kit v1.0</p>
+            <p>Universidad Técnica de Manabí · Desarrollo de Sistemas Informáticos</p>
+        </div>
+    </footer>
+
+</body>
+</html>
