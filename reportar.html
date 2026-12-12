@@ -1,165 +1,105 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Formulario para reportar el ingreso de un animal rescatado al refugio.">
-  <meta name="author" content="Edison Erwin Salazar Ajila">
-  <title>Reportar rescate | Sistema de Control de Rescate y Adopción Animal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reportar Rescate · Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
-  <!-- Encabezado y logo -->
-  <header>
-    <img src="assets/img/logo-refugio.svg" alt="Logo del Refugio Animal" width="80" height="80">
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <p>Refugio Animal Manabí: cada reporte cuenta, cada caso tiene seguimiento.</p>
+  <header class="cabecera">
+    <div class="contenedor cabecera__contenido">
+      <div class="cabecera__marca">
+        <img class="cabecera__logo" src="assets/img/logo-refugio.svg" alt="Logo Refugio Animal Manabí" />
+        <div>
+          <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+          <p>Refugio Animal Manabí: cada reporte cuenta, cada caso tiene seguimiento.</p>
+        </div>
+      </div>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="dashboard.html">Dashboard</a></li>
+          <li><a class="navegacion__enlace navegacion__enlace--activo" href="reportar.html">Reportar rescate</a></li>
+          <li><a class="navegacion__enlace" href="rescates.html">Casos registrados</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- Menú principal común a todas las páginas -->
-  <nav aria-label="Menú principal">
-    <ul>
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="reportar.html" aria-current="page">Reportar rescate</a></li>
-      <li><a href="rescates.html">Casos registrados</a></li>
-    </ul>
-  </nav>
-
-  <!-- Contenido exclusivo de la página -->
-  <main>
-
-    <section id="formulario">
-      <h2>Reportar un nuevo rescate</h2>
-      <p>
-        Complete el formulario para registrar el ingreso de un animal rescatado.
-        Los campos marcados con asterisco (*) son obligatorios.
-        El caso se registrará en estado <strong>Reportado</strong>.
+  <main id="contenido" class="contenedor">
+    <section class="seccion" aria-labelledby="titulo-reporte">
+      <h2 id="titulo-reporte">Reportar un nuevo rescate</h2>
+      <p class="seccion__descripcion">
+        Complete el formulario para registrar el ingreso de un animal rescatado. Los campos marcados con asterisco (*) son obligatorios. El caso se registrará en estado <strong>Reportado</strong>.
       </p>
 
-      <form action="rescates.html" method="get">
+      <div class="alerta alerta--info" role="status">
+        Los reportes con urgencia alta se priorizan para atención veterinaria inmediata.
+      </div>
 
-        <fieldset>
-          <legend>Datos del caso</legend>
+      <form class="formulario card" action="#" method="post" aria-label="Formulario de reporte de rescate">
+        <div class="grid-formulario">
+          <div class="campo">
+            <label class="campo__etiqueta campo__etiqueta--requerido" for="titulo-caso">Título del caso o nombre provisional</label>
+            <input class="campo__control" type="text" id="titulo-caso" name="titulo-caso" required minlength="5" maxlength="80" placeholder="Ejemplo: Perro herido en la vía" />
+            <small class="campo__ayuda">Entre 5 y 80 caracteres.</small>
+          </div>
 
-          <p>
-            <label for="titulo">Título del caso o nombre provisional *</label><br>
-            <input type="text" id="titulo" name="titulo" required minlength="5" maxlength="80"
-                   placeholder="Ejemplo: Perro herido en la vía a Crucita">
-          </p>
-
-          <p>
-            <label for="especie">Categoría (especie) *</label><br>
-            <select id="especie" name="especie" required>
+          <div class="campo">
+            <label class="campo__etiqueta campo__etiqueta--requerido" for="categoria-especie">Categoría (especie)</label>
+            <select class="campo__control" id="categoria-especie" name="categoria-especie" required>
               <option value="">Seleccione una categoría</option>
-              <option value="perro">Perros</option>
-              <option value="gato">Gatos</option>
-              <option value="fauna-silvestre">Fauna Silvestre</option>
+              <option value="perro">Perro</option>
+              <option value="gato">Gato</option>
+              <option value="fauna">Fauna silvestre</option>
             </select>
-          </p>
+          </div>
 
-          <p>
-            <label for="fecha">Fecha del hallazgo *</label><br>
-            <input type="date" id="fecha" name="fecha" required max="2026-12-31">
-          </p>
+          <div class="campo">
+            <label class="campo__etiqueta campo__etiqueta--requerido" for="fecha-hallazgo">Fecha del hallazgo</label>
+            <input class="campo__control" type="date" id="fecha-hallazgo" name="fecha-hallazgo" required />
+          </div>
 
-          <p>
-            <label for="ubicacion">Ubicación del hallazgo *</label><br>
-            <input type="text" id="ubicacion" name="ubicacion" required minlength="5" maxlength="120"
-                   placeholder="Calle, sector o referencia">
-          </p>
-        </fieldset>
+          <div class="campo">
+            <label class="campo__etiqueta campo__etiqueta--requerido" for="ubicacion-hallazgo">Ubicación del hallazgo</label>
+            <input class="campo__control" type="text" id="ubicacion-hallazgo" name="ubicacion-hallazgo" required placeholder="Calle, sector o referencia" />
+          </div>
 
-        <fieldset>
-          <legend>Nivel de urgencia médica *</legend>
-          <p>
-            <input type="radio" id="urgencia-alta" name="urgencia" value="alta" required>
-            <label for="urgencia-alta">Alta: riesgo de vida, requiere atención inmediata</label>
-          </p>
-          <p>
-            <input type="radio" id="urgencia-media" name="urgencia" value="media">
-            <label for="urgencia-media">Media: herido o enfermo, pero estable</label>
-          </p>
-          <p>
-            <input type="radio" id="urgencia-baja" name="urgencia" value="baja">
-            <label for="urgencia-baja">Baja: sin lesiones visibles</label>
-          </p>
-        </fieldset>
+          <div class="campo campo--ancho-completo">
+            <fieldset class="card">
+              <legend class="campo__etiqueta campo__etiqueta--requerido">Nivel de urgencia médica</legend>
+              <div class="grid-tarjetas">
+                <label class="campo__opcion">
+                  <input type="radio" name="urgencia" value="alta" required />
+                  <span><strong>Alta:</strong> riesgo de vida, requiere atención inmediata</span>
+                </label>
+                <label class="campo__opcion">
+                  <input type="radio" name="urgencia" value="media" />
+                  <span><strong>Media:</strong> herido o enfermo, pero estable</span>
+                </label>
+                <label class="campo__opcion">
+                  <input type="radio" name="urgencia" value="baja" />
+                  <span><strong>Baja:</strong> sin lesiones visibles</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
 
-        <fieldset>
-          <legend>Estado en que se encontró</legend>
-          <p>
-            <label for="descripcion">Descripción detallada *</label><br>
-            <textarea id="descripcion" name="descripcion" rows="6" cols="60" required
-                      minlength="20" maxlength="500"
-                      placeholder="Describa las lesiones, el comportamiento y las condiciones del lugar (mínimo 20 caracteres)"></textarea>
-          </p>
-        </fieldset>
+          <div class="campo campo--ancho-completo">
+            <label class="campo__etiqueta campo__etiqueta--requerido" for="descripcion-estado">Descripción detallada</label>
+            <textarea class="campo__control" id="descripcion-estado" name="descripcion-estado" rows="4" required minlength="20" placeholder="Describa las lesiones, el comportamiento y las condiciones del lugar (mínimo 20 caracteres)"></textarea>
+          </div>
+        </div>
 
-        <fieldset>
-          <legend>Datos del reportante</legend>
-          <p>
-            <label for="reportante">Nombres y apellidos *</label><br>
-            <input type="text" id="reportante" name="reportante" required minlength="3" maxlength="60"
-                   autocomplete="name">
-          </p>
-          <p>
-            <label for="correo">Correo electrónico *</label><br>
-            <input type="email" id="correo" name="correo" required maxlength="80"
-                   autocomplete="email" placeholder="nombre@ejemplo.com">
-          </p>
-          <p>
-            <label for="telefono">Teléfono celular (10 dígitos)</label><br>
-            <input type="tel" id="telefono" name="telefono" pattern="[0-9]{10}" maxlength="10"
-                   autocomplete="tel" placeholder="0991234567"
-                   title="Ingrese 10 dígitos, sin espacios ni guiones">
-          </p>
-          <p>
-            <input type="checkbox" id="acepta" name="acepta" value="si" required>
-            <label for="acepta">Confirmo que la información proporcionada es verdadera *</label>
-          </p>
-        </fieldset>
-
-        <p>
-          <button type="submit">Registrar rescate</button>
-          <button type="reset">Limpiar formulario</button>
-        </p>
-
+        <div class="acciones-formulario">
+          <button class="btn btn--secundario" type="reset">Limpiar formulario</button>
+          <button class="btn btn--primario" type="submit">Registrar rescate</button>
+        </div>
       </form>
     </section>
-
-    <section id="recomendaciones">
-      <h2>Antes de reportar</h2>
-
-      <article>
-        <h3>Si es un perro o un gato</h3>
-        <ul>
-          <li>Acérquese con calma y evite movimientos bruscos.</li>
-          <li>No le dé alimentos ni medicamentos sin indicación veterinaria.</li>
-          <li>Si puede, permanezca cerca hasta que llegue el voluntario.</li>
-        </ul>
-      </article>
-
-      <article>
-        <h3>Si es fauna silvestre</h3>
-        <ul>
-          <li>No intente capturar ni manipular al animal.</li>
-          <li>Mantenga la distancia y aleje a otras personas y mascotas.</li>
-          <li>Indique con precisión el lugar para que acuda personal autorizado.</li>
-        </ul>
-      </article>
-    </section>
-
   </main>
-
-  <!-- Pie de página -->
-  <footer>
-    <address>
-      Refugio Animal Manabí, Portoviejo, Ecuador.
-      Correo: <a href="mailto:contacto@refugioanimal.example">contacto@refugioanimal.example</a>.
-      Teléfono: <a href="tel:+59350000000">(05) 000-0000</a>.
-    </address>
-    <p><small>&copy; 2026 Edison Erwin Salazar Ajila. Proyecto académico de Desarrollo de Sistemas Informáticos, Universidad Técnica de Manabí.</small></p>
-  </footer>
-
 </body>
 </html>

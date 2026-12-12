@@ -837,3 +837,234 @@ select.campo__control {
         transform: none;
     }
 }
+/* ==========================================================================
+   11. LAYOUT ADAPTABLE: FLEXBOX, GRID, TABLAS Y MEDIA QUERIES (ACTIVIDAD #6)
+   ========================================================================== */
+
+/* Barra de navegación flexible con Flexbox */
+.cabecera__contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-4, 1rem);
+}
+
+.cabecera__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3, 0.75rem);
+}
+
+.cabecera__logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: var(--radio-md, 8px);
+  background-color: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.navegacion__lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--espacio-2, 0.5rem) var(--espacio-4, 1rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navegacion__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radio-md, 8px);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navegacion__enlace--activo {
+  background-color: var(--color-primario-claro, #e3f2ef);
+  color: var(--color-primario-oscuro, #155a50);
+}
+
+/* Rejillas con CSS Grid */
+.grid-dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-4, 1rem);
+  width: 100%;
+}
+
+.grid-dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-5, 1.25rem);
+  width: 100%;
+}
+
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espacio-4, 1rem);
+  width: 100%;
+}
+
+.grid-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-4, 1rem);
+  width: 100%;
+}
+
+.campo--ancho-completo {
+  grid-column: 1 / -1;
+}
+
+.acciones-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-3, 0.75rem);
+  margin-top: var(--espacio-4, 1rem);
+  width: 100%;
+}
+
+/* Tablas dentro de tarjetas y contenedores fluidos */
+.card--tabla {
+  padding: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.tabla-responsiva {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabla-datos {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 640px;
+}
+
+.tabla-datos th,
+.tabla-datos td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-borde, #cbd2d9);
+  vertical-align: middle;
+}
+
+.tabla-datos thead th {
+  background-color: var(--color-primario-claro, #e3f2ef);
+  color: var(--color-primario-oscuro, #155a50);
+  font-weight: 700;
+}
+
+.tabla-datos tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+  .grid-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Móviles (< 768px): menú vertical y ancho completo sin desbordamiento */
+@media (max-width: 767.98px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .contenedor {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .cabecera__contenido {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navegacion__lista {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--espacio-2, 0.5rem);
+    width: 100%;
+  }
+
+  .navegacion__enlace {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .grid-dashboard,
+  .grid-dos-columnas,
+  .grid-tarjetas,
+  .grid-formulario {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .campo--ancho-completo {
+    grid-column: auto;
+  }
+
+  .campo,
+  .campo__control,
+  .formulario,
+  .card,
+  .alerta {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .acciones-formulario {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .acciones-formulario .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tabla-responsiva {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .tabla-datos {
+    min-width: 560px;
+    width: 100%;
+  }
+}
+.navegacion {
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.navegacion__enlace {
+  color: #ffffff;
+}
+
+.navegacion__enlace--activo {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__contenido">
+      <div class="cabecera__marca">
+        <img class="cabecera__logo" src="assets/img/logo-refugio.svg" alt="Logo Refugio Animal Manabí" />
+        <div>
+          <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+          <p>Panel general de seguimiento, urgencias y adopciones.</p>
+        </div>
+      </div>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace navegacion__enlace--activo" href="dashboard.html">Dashboard</a></li>
+          <li><a class="navegacion__enlace" href="reportar.html">Reportar rescate</a></li>
+          <li><a class="navegacion__enlace" href="rescates.html">Casos registrados</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <section class="seccion" aria-labelledby="titulo-dashboard">
+      <h2 id="titulo-dashboard">Dashboard del sistema</h2>
+      <p class="seccion__descripcion">
+        Resumen operativo de los casos registrados y accesos directos a las funciones principales.
+      </p>
+
+      <div class="alerta alerta--info" role="status">
+        Vista centralizada con indicadores clave y navegación rápida entre registro de hallazgos y seguimiento de casos.
+      </div>
+
+      <div class="grid-dashboard">
+        <article class="card card--indicador">
+          <h3>Casos listados</h3>
+          <p><strong>7</strong></p>
+          <span class="badge">Total activo</span>
+        </article>
+
+        <article class="card card--indicador">
+          <h3>Urgencia alta</h3>
+          <p><strong>3</strong></p>
+          <span class="badge badge--alta">Prioridad</span>
+        </article>
+
+        <article class="card card--indicador">
+          <h3>En tratamiento</h3>
+          <p><strong>2</strong></p>
+          <span class="badge badge--media">Veterinaria</span>
+        </article>
+
+        <article class="card card--indicador">
+          <h3>En adopción / liberados</h3>
+          <p><strong>2</strong></p>
+          <span class="badge badge--baja">Seguimiento</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-accesos">
+      <h2 id="titulo-accesos">Acciones rápidas</h2>
+      <div class="grid-dos-columnas">
+        <article class="card">
+          <h3>Registrar nuevo hallazgo</h3>
+          <p>Abre el formulario de reporte para registrar animales rescatados con nivel de urgencia médica y ubicación.</p>
+          <a class="btn btn--primario" href="reportar.html">Ir a Reportar rescate</a>
+        </article>
+
+        <article class="card">
+          <h3>Consultar casos y responsables</h3>
+          <p>Revisa la tabla completa de casos registrados, su estado actual y los casos prioritarios.</p>
+          <a class="btn btn--secundario" href="rescates.html">Ver Casos registrados</a>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
